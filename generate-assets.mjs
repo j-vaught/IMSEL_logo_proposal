@@ -15,6 +15,8 @@ const DIRS = [
   'svg/icons-dark-tile',
   'svg/icons-color-tile',
   'svg/icons-print-tile',
+  'svg/orbit',
+  'svg/social',
   'png/light-slides',
   'png/dark-slides',
   'png/print-outline',
@@ -22,6 +24,8 @@ const DIRS = [
   'png/icons-dark-tile',
   'png/icons-color-tile',
   'png/icons-print-tile',
+  'png/orbit',
+  'png/social',
   'video'
 ];
 for (const d of DIRS) fs.mkdirSync(path.join(ROOT, d), { recursive: true });
@@ -217,6 +221,71 @@ function printTileIconSvg(item) {
   <polygon points="7,1.5 46.5,1.5 46.5,41 41,46.5 1.5,46.5 1.5,7" fill="#FFFFFF" stroke="#111315" stroke-width="2.4" stroke-linejoin="miter"/>
   <g transform="translate(6.5, 6.5) scale(0.73)">${iconPaths(item.icon, '#111315', item.light)}</g>
 </svg>`;
+}
+
+/* Transparent-background Orbital Hero Emblem (Base IMSEL surrounded symmetrically by all 7 tracks) */
+function orbitEmblemSvg(isDarkSlide) {
+  const plateBg = isDarkSlide ? '#F8FAFC' : '#111315';
+  const plateFg = isDarkSlide ? '#0E1318' : '#FFFFFF';
+  const cobaltAcc = isDarkSlide ? COBALT.light : COBALT.dark;
+  const ringCol = isDarkSlide ? '#94A3B8' : '#475569';
+  const ringOp = isDarkSlide ? '0.28' : '0.25';
+
+  // Canvas 600 x 300 (wide 2:1, ideal for bottom half of a 16:9 title slide, transparent bg)
+  const cx = 300, cy = 150, rx = 216, ry = 104;
+  const plateScale = 1.18;
+  const pw = 180, ph = 52, ch = 8;
+  const leftX = cx - (pw * plateScale) / 2;
+  const topY  = cy - (ph * plateScale) / 2;
+
+  let tiles = '';
+  TRACKS.forEach((tr, i) => {
+    // Bilaterally symmetric: i=0 dead top-center (-90 deg), pairs left & right!
+    const deg = -90 + i * (360 / TRACKS.length);
+    const rad = deg * Math.PI / 180;
+    const x = cx + rx * Math.cos(rad);
+    const y = cy + ry * Math.sin(rad);
+    tiles += `
+      <g transform="translate(${x.toFixed(2)}, ${y.toFixed(2)})">
+        <polygon points="-18,-24 24,-24 24,18 18,24 -24,24 -24,-18" fill="${tr.tile}"/>
+        <g transform="translate(-18, -18) scale(0.75)">
+          ${iconPaths(tr.icon, '#FFFFFF', '#FFFFFF')}
+        </g>
+      </g>
+    `;
+  });
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="2400" height="1200">
+  <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${ringCol}" stroke-width="1.35" stroke-dasharray="5 6" opacity="${ringOp}"/>
+  <g transform="translate(${leftX.toFixed(2)}, ${topY.toFixed(2)}) scale(${plateScale})">
+    <polygon points="${ch},0 ${pw},0 ${pw},${ph - ch} ${pw - ch},${ph} 0,${ph} 0,${ch}" fill="${plateBg}"/>
+    <g transform="translate(29.2, 8.6) scale(1.09)">${wordmarkPaths(plateFg, cobaltAcc)}</g>
+  </g>
+  ${tiles}
+</svg>`;
+}
+
+/* Circle-Safe 1024x1024 Social Avatars (YouTube, LinkedIn, GitHub) */
+function socialAvatarSvg(kind) {
+  let inner = '';
+  if (kind === 'stacked') {
+    inner = `
+      <rect width="100" height="100" fill="#111315"/>
+      <g transform="translate(31, 16) scale(0.79)">${iconPaths('lattice', '#FFFFFF', '#3B82F6')}</g>
+      <g transform="translate(21.2, 61.5) scale(0.515)">${wordmarkPaths('#FFFFFF', '#3B82F6')}</g>
+    `;
+  } else if (kind === 'wordmark') {
+    inner = `
+      <rect width="100" height="100" fill="#111315"/>
+      <g transform="translate(15, 40) scale(0.625)">${wordmarkPaths('#FFFFFF', '#3B82F6')}</g>
+    `;
+  } else {
+    inner = `
+      <rect width="100" height="100" fill="#111315"/>
+      <g transform="translate(21, 21) scale(1.21)">${iconPaths('lattice', '#FFFFFF', '#3B82F6')}</g>
+    `;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024">${inner}</svg>`;
 }
 
 async function svgToPng(svgPath, pngPath, widthPx) {
@@ -554,6 +623,22 @@ async function main() {
     const ptPng = path.join(ROOT, 'png', 'icons-print-tile', `imsel-icon-${item.id}-print.png`);
     fs.writeFileSync(ptSvg, printTileIconSvg(item));
     staticTasks.push(() => svgToPng(ptSvg, ptPng, 512));
+  }
+
+  // 3. Orbital Hero Emblem (transparent bg, for title slides & website heroes)
+  for (const [isDark, suffix] of [[false, 'light'], [true, 'dark']]) {
+    const svgPath = path.join(ROOT, 'svg', 'orbit', `imsel-orbit-${suffix}.svg`);
+    const pngPath = path.join(ROOT, 'png', 'orbit', `imsel-orbit-${suffix}.png`);
+    fs.writeFileSync(svgPath, orbitEmblemSvg(isDark));
+    staticTasks.push(() => svgToPng(svgPath, pngPath, 2400));
+  }
+
+  // 4. Social Avatars (1024x1024 circle-safe for YouTube, LinkedIn, GitHub)
+  for (const kind of ['stacked', 'wordmark', 'icon']) {
+    const svgPath = path.join(ROOT, 'svg', 'social', `imsel-avatar-${kind}.svg`);
+    const pngPath = path.join(ROOT, 'png', 'social', `imsel-avatar-${kind}.png`);
+    fs.writeFileSync(svgPath, socialAvatarSvg(kind));
+    staticTasks.push(() => svgToPng(svgPath, pngPath, 1024));
   }
 
   console.log(`Rendering ${staticTasks.length} static PNGs...`);
