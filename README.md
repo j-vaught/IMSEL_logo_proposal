@@ -17,7 +17,11 @@ The system centers on a chamfered **IMSEL Monolith** that stands cleanly on its 
 ### Print-Friendly Outline System
 ![IMSEL Print-Friendly Overview Figure](proposal/figures/logo-system-print.png)
 
-*(Pure black-ink-only monochrome outline variants for Base and Core are also included in `assets/png/print-outline/` and `assets/svg/print-outline/`.)*
+### Pure Monochrome System
+![IMSEL Monochrome Overview Figure](proposal/figures/logo-system-mono.png)
+
+### Standalone Square Icon Tiles
+![IMSEL Standalone Icon Tiles](proposal/figures/icon-tiles-comparison.png)
 
 ### Motion Concept
 ![IMSEL Expanding Motion Intro](assets/video/imsel-intro-dark.gif)
@@ -29,8 +33,8 @@ The system centers on a chamfered **IMSEL Monolith** that stands cleanly on its 
 - `IMSEL_Logo_Redesign_Proposal.pdf` — Design rationale, geometric specification, and color reference (compiled from `proposal/proposal.typ`).
 - `proposal/figures/` — Standalone Typst figure sources (`.typ`) importing the vector SVGs directly, plus compiled vector `.pdf` figures ready for LaTeX/Typst report insertion.
 - `assets/png/light-slides/` & `assets/png/dark-slides/` — High-resolution transparent PNG lockups for light and dark backgrounds.
-- `assets/png/print-outline/` — Print-friendly white-with-black-outline PNGs (all tracks + pure monochrome base/core).
-- `assets/png/icons-dark-tile/` & `assets/png/icons-color-tile/` — Standalone `512×512` chamfered square icons for avatars, favicons, and stickers.
+- `assets/png/print-outline/` & `assets/png/print-mono/` — Print-friendly white-with-black-outline PNGs (track-accented and pure monochrome for all 9 variants).
+- `assets/png/icons-dark-tile/`, `assets/png/icons-color-tile/`, & `assets/png/icons-print-tile/` — Standalone `512×512` chamfered square icons across all three styles.
 - `assets/svg/` — Matching editable vector SVGs for every lockup and standalone icon.
 - `assets/video/` — Compact `.gif` and `.mp4` renders of the expanding motion intro.
 - `generate-assets.mjs` — Script to regenerate all SVGs, PNGs, MP4s, and GIFs (`node generate-assets.mjs`; requires `rsvg-convert` and `ffmpeg`).

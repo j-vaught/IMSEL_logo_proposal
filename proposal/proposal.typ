@@ -113,58 +113,57 @@ In numerical multiphysics, complex coupled problems are solved through domain de
 
 Because IMSEL encompasses distinct active research teams, we designed the right side of the monolith as a modular operator slot. Whenever a researcher prepares a presentation, repository header, or hardware decal for a specific research area, the dark plate expands cleanly to host a domain icon constructed on a shared 48-by-48 geometric grid. Every icon uses uniform stroke weights between 2.6 and 3.6 units and crisp geometric curves, which ensures that thin internal gaps do not collapse when scaled down to 24-pixel or 16-pixel avatars.
 
-To make sub-teams immediately distinguishable across lecture halls and washed-out conference projectors, we rejected our initial palette, where five sub-groups clustered within the blue-to-teal spectrum. Instead, we applied chromatic orthogonality across the perceptual color wheel while deliberately excluding university garnet. Core Lab retains cobalt as the institutional anchor. Maritime takes electric cyan with a sleek raked-bow cutter profile. Robotics shifts to industrial copper with a chunky mechanical arm and symmetric two-finger gripper. Vision adopts spectral magenta with a minimal camera body and single circular lens. Radar takes phosphor green with a rotating sweep beam and three fading angular trail lines. CFD uses wind-tunnel slate with three mathematically exact sine waves progressing from high amplitude at the top to minimal amplitude at the bottom, reflecting boundary-layer shear growth away from a wall. Neural Networks uses electric violet with thickened curved edges and bold nodes, while Aerial UAV takes aviation gold with wide-spaced rotor rings. Figure 3 displays the complete nine-variant system on a single reference sheet, and Table 1 summarizes the chromatic specification.
+To make sub-teams immediately distinguishable across lecture halls and washed-out conference projectors, we rejected our initial palette, where five sub-groups clustered within the blue-to-teal spectrum. Instead, we applied chromatic orthogonality across the perceptual color wheel while deliberately excluding university garnet. Core Lab retains cobalt as the institutional anchor. Maritime takes electric cyan with a sleek raked-bow cutter profile. Robotics shifts to industrial copper with a chunky mechanical arm and symmetric two-finger gripper. Vision adopts spectral magenta with a minimal camera body and single circular lens. Radar takes phosphor green with a rotating sweep beam and three fading angular trail lines. CFD uses a lighter wind-tunnel slate gray with three mathematically exact sine waves progressing from high amplitude at the top to minimal amplitude at the bottom, reflecting boundary-layer shear growth away from a wall while maintaining clear visual separation from black ink on printed pages. Neural Networks uses electric violet with thickened curved edges and bold nodes, while Aerial UAV takes aviation gold with wide-spaced rotor rings. Figures 3 through 6 present the complete nine-variant lockup family across all four operational polarities, i.e., light slides, dark video frames, color-accented print outlines, and pure monochrome print outlines, and Table 1 summarizes the chromatic specification.
 
 #figure(
   image("figures/logo-system-overview.pdf", width: 100%),
-  caption: [Complete IMSEL modular logo family for light presentation slides, spanning the unexpanded base wordmark, the unified Core Lab lattice, and all seven track-coded research group variants.]
+  caption: [Complete IMSEL modular logo family for light presentation slides (obsidian monolith plates), spanning the unexpanded base wordmark, the unified Core Lab lattice, and all seven track-coded research group variants.]
+)
+
+#figure(
+  image("figures/logo-system-dark.pdf", width: 100%),
+  caption: [Complete IMSEL modular logo family for dark presentation slides and field-trial video overlays (white monolith plates with dark ink and saturated track accents).]
+)
+
+#figure(
+  image("figures/logo-system-print.pdf", width: 100%),
+  caption: [Complete print-friendly outline family (white monolith plates bounded by a crisp black perimeter) with track-coded accents for matte paper documents and low-toner handouts.]
+)
+
+#figure(
+  image("figures/logo-system-mono.pdf", width: 100%),
+  caption: [Complete pure monochrome family rendered solely in black ink on white for grayscale publication, black-and-white laser printing, and single-color vinyl or laser-etched hardware plates.]
 )
 
 #figure(
   {
-    set text(size: 9.2pt)
+    set text(size: 9.0pt)
     table(
-      columns: (auto, auto, auto, auto, 1fr),
-      inset: 5pt,
-      align: (left, left, left, left, left),
+      columns: (auto, auto, auto, auto, auto, 1fr),
+      inset: 4.5pt,
+      align: (left, left, left, left, left, left),
       stroke: 0.5pt + black,
-      [*Module*], [*Color Name*], [*Light Slide*], [*Dark Slide*], [*Icon Geometry*],
-      [Core Lab], [Cobalt Blue], [`#3B82F6`], [`#2563EB`], [Equal 16-by-16 four-square lattice],
-      [Maritime], [Electric Cyan], [`#22D3EE`], [`#0891B2`], [Raked-bow cutter vessel and sine wake],
-      [Robotics], [Industrial Copper], [`#FB923C`], [`#EA580C`], [Chunky tapered arm and symmetric gripper],
-      [Vision], [Spectral Magenta], [`#F472B6`], [`#DB2777`], [Minimal camera silhouette and circular lens],
-      [Radar], [Phosphor Green], [`#4ADE80`], [`#16A34A`], [Rotating sweep beam with fading trails],
-      [CFD], [Wind-Tunnel Slate], [`#94A3B8`], [`#475569`], [Three true sine waves, high to low amplitude],
-      [Neural Nets], [Electric Violet], [`#A78BFA`], [`#7C3AED`], [Thickened Bezier graph with solid nodes],
-      [Aerial UAV], [Aviation Gold], [`#FACC15`], [`#CA8A04`], [Bold X-frame airframe and open rotor arcs],
+      [*Module*], [*Color Name*], [*Light Slide*], [*Dark / Print*], [*Color Tile*], [*Icon Geometry*],
+      [Core Lab], [Cobalt Blue], [`#3B82F6`], [`#2563EB`], [`#2563EB`], [Equal 16-by-16 four-square lattice],
+      [Maritime], [Electric Cyan], [`#22D3EE`], [`#0891B2`], [`#0891B2`], [Raked-bow cutter vessel and sine wake],
+      [Robotics], [Industrial Copper], [`#FB923C`], [`#EA580C`], [`#EA580C`], [Chunky tapered arm and symmetric gripper],
+      [Vision], [Spectral Magenta], [`#F472B6`], [`#DB2777`], [`#DB2777`], [Minimal camera silhouette and circular lens],
+      [Radar], [Phosphor Green], [`#4ADE80`], [`#16A34A`], [`#16A34A`], [Rotating sweep beam with fading trails],
+      [CFD], [Wind-Tunnel Slate], [`#A3B3C6`], [`#78889D`], [`#64748B`], [Three true sine waves, high to low amplitude],
+      [Neural Nets], [Electric Violet], [`#A78BFA`], [`#7C3AED`], [`#7C3AED`], [Thickened Bezier graph with solid nodes],
+      [Aerial UAV], [Aviation Gold], [`#FACC15`], [`#CA8A04`], [`#CA8A04`], [Bold X-frame airframe and open rotor arcs],
     )
   },
-  caption: [Track-coded color specification and icon inventory for the IMSEL modular system. Accent hex values are paired by surface polarity to preserve high contrast on both obsidian and white monolith plates.]
+  caption: [Track-coded color specification and icon inventory for the IMSEL modular system. Accent hex values are tuned separately for obsidian plates (Light Slide), white plates and print outlines (Dark / Print), and solid standalone tiles (Color Tile).]
 )
 
 = Applications and Motion Kinematics
 
-We designed the asset package to support five primary operational environments without manual recoloring or distortion. On light PowerPoint slides, the obsidian monolith sits cleanly beside University of South Carolina garnet headers without competing in hue. On dark video frames and sensor-fusion demonstrations, the polarity inverts to a crisp white monolith with dark ink and saturated accents, maintaining identical visual mass. For printed papers, letterheads, and matte hardcopy handouts where large solid fills consume excess toner, we provide a print-friendly outline variant consisting of a white chamfered plate bounded by a crisp black perimeter in both track-accented and pure monochrome forms. For physical laboratory equipment such as autonomous surface vessels, Pelican cases, and sensor rigs, the chamfered perimeter and uniform stroke widths translate cleanly to vinyl decals and laser-etched plates. For browser favicons, GitHub organizations, and software badges, each icon is exported as a standalone 512-by-512 chamfered square tile in both dark-tile and solid-color variants.
+We designed the asset package to support five primary operational environments without manual recoloring or distortion. On light PowerPoint slides, the obsidian monolith sits cleanly beside University of South Carolina garnet headers without competing in hue. On dark video frames and sensor-fusion demonstrations, the polarity inverts to a crisp white monolith with dark ink and saturated accents, maintaining identical visual mass. For printed papers, letterheads, and matte hardcopy handouts where large solid fills consume excess toner, we provide a print-friendly outline variant consisting of a white chamfered plate bounded by a crisp black perimeter in both track-accented and pure monochrome forms. For physical laboratory equipment such as autonomous surface vessels, Pelican cases, and sensor rigs, the chamfered perimeter and uniform stroke widths translate cleanly to vinyl decals and laser-etched plates. For browser favicons, GitHub organizations, and software badges, each icon is exported as a standalone 512-by-512 chamfered square tile across three complementary treatments, i.e., dark-tile two-tone, solid-color high-contrast, and white print-outline, as shown in Figure 7.
 
 Finally, because the left edge and internal coordinates of the IMSEL wordmark remain stationary as the monolith expands, the architecture supports a natural kinematic intro sequence for laboratory videos and website headers. The accompanying animation begins on the unexpanded base monolith, expands smoothly rightward to introduce Maritime, and cycles through all seven research groups along a geometric acceleration curve. The seven high-contrast colored icon blocks then burst outward into a live elliptical orbit surrounding the centered IMSEL wordmark before spiraling inward over the top of the expanding plate, where they square off and converge directly into the four quadrants of the Core Lattice. Thus, the motion sequence visually summarizes the laboratory's mission, showing how disparate sensing, computational, and mechanical disciplines integrate into a single unified engineering system.
 
 #figure(
-  box(
-    width: 100%,
-    stroke: 0.55pt + black,
-    radius: 0pt,
-    inset: 10pt,
-    grid(
-      columns: (1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
-      gutter: 8pt,
-      ..("core", "maritime", "robotics", "vision", "radar", "cfd", "neural", "aerial").map(id =>
-        align(center)[
-          #image("../assets/svg/icons-color-tile/imsel-icon-" + id + "-color.svg", width: 100%)
-          #v(3pt)
-          #text(size: 7.5pt)[#upper(id)]
-        ]
-      )
-    )
-  ),
-  caption: [Standalone chamfered color tiles exported at 512-by-512 pixels for software avatars, favicons, equipment stickers, and the orbital phase of the laboratory intro animation.]
+  image("figures/icon-tiles-comparison.pdf", width: 100%),
+  caption: [Complete set of standalone 512-by-512 chamfered square icon tiles across all three exported styles, i.e., dark-tile two-tone for dark UI and stickers, solid-color high-contrast for avatars and orbital motion graphics, and print-outline for matte paper documents.]
 )

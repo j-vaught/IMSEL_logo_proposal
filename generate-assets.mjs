@@ -11,13 +11,17 @@ const DIRS = [
   'svg/light-slides',
   'svg/dark-slides',
   'svg/print-outline',
+  'svg/print-mono',
   'svg/icons-dark-tile',
   'svg/icons-color-tile',
+  'svg/icons-print-tile',
   'png/light-slides',
   'png/dark-slides',
   'png/print-outline',
+  'png/print-mono',
   'png/icons-dark-tile',
   'png/icons-color-tile',
+  'png/icons-print-tile',
   'video'
 ];
 for (const d of DIRS) fs.mkdirSync(path.join(ROOT, d), { recursive: true });
@@ -29,7 +33,7 @@ const ITEMS = [
   { id: 'robotics', icon: 'robotics', name: 'Robotics',    light: '#EA580C', dark: '#FB923C', tile: '#EA580C' },
   { id: 'vision',   icon: 'camera',   name: 'Vision',      light: '#DB2777', dark: '#F472B6', tile: '#DB2777' },
   { id: 'radar',    icon: 'radar',    name: 'Radar',       light: '#16A34A', dark: '#4ADE80', tile: '#16A34A' },
-  { id: 'cfd',      icon: 'cfd',      name: 'CFD',         light: '#475569', dark: '#94A3B8', tile: '#475569' },
+  { id: 'cfd',      icon: 'cfd',      name: 'CFD',         light: '#78889D', dark: '#A3B3C6', tile: '#64748B' },
   { id: 'neural',   icon: 'neural',   name: 'Neural Nets', light: '#7C3AED', dark: '#A78BFA', tile: '#7C3AED' },
   { id: 'aerial',   icon: 'drone',    name: 'Aerial UAV',  light: '#CA8A04', dark: '#FACC15', tile: '#CA8A04' }
 ];
@@ -205,6 +209,13 @@ function colorTileIconSvg(item) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="512" height="512">
   <polygon points="6,0 48,0 48,42 42,48 0,48 0,6" fill="${item.tile}"/>
   <g transform="translate(5.5, 5.5) scale(0.77)">${iconPaths(item.icon, '#FFFFFF', '#FFFFFF')}</g>
+</svg>`;
+}
+
+function printTileIconSvg(item) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="512" height="512">
+  <polygon points="7,1.5 46.5,1.5 46.5,41 41,46.5 1.5,46.5 1.5,7" fill="#FFFFFF" stroke="#111315" stroke-width="2.4" stroke-linejoin="miter"/>
+  <g transform="translate(6.5, 6.5) scale(0.73)">${iconPaths(item.icon, '#111315', item.light)}</g>
 </svg>`;
 }
 
@@ -491,21 +502,27 @@ async function renderVideoVariant(modeName, isDarkBg) {
 async function main() {
   const staticTasks = [];
 
-  // 1. Base IMSEL (light slide, dark slide, print-outline color & mono)
+  // 1. Base IMSEL (light slide, dark slide, print-outline color, print-mono)
   for (const [isDark, sub, suffix] of [[false, 'light-slides', 'light'], [true, 'dark-slides', 'dark']]) {
     const svgPath = path.join(ROOT, 'svg', sub, `imsel-base-${suffix}.svg`);
     const pngPath = path.join(ROOT, 'png', sub, `imsel-base-${suffix}.png`);
     fs.writeFileSync(svgPath, baseMonolithSvg(isDark));
     staticTasks.push(() => svgToPng(svgPath, pngPath, 1840));
   }
-  for (const [mono, name] of [[false, 'imsel-base-print'], [true, 'imsel-base-print-mono']]) {
-    const svgPath = path.join(ROOT, 'svg', 'print-outline', `${name}.svg`);
-    const pngPath = path.join(ROOT, 'png', 'print-outline', `${name}.png`);
-    fs.writeFileSync(svgPath, printBaseSvg(mono));
+  {
+    const svgPath = path.join(ROOT, 'svg', 'print-outline', 'imsel-base-print.svg');
+    const pngPath = path.join(ROOT, 'png', 'print-outline', 'imsel-base-print.png');
+    fs.writeFileSync(svgPath, printBaseSvg(false));
+    staticTasks.push(() => svgToPng(svgPath, pngPath, 1840));
+  }
+  {
+    const svgPath = path.join(ROOT, 'svg', 'print-mono', 'imsel-base-mono.svg');
+    const pngPath = path.join(ROOT, 'png', 'print-mono', 'imsel-base-mono.png');
+    fs.writeFileSync(svgPath, printBaseSvg(true));
     staticTasks.push(() => svgToPng(svgPath, pngPath, 1840));
   }
 
-  // 2. All 8 expanded variants (light slide, dark slide, print-outline) + standalone icons
+  // 2. All 8 expanded variants (light, dark, print-outline, print-mono) + 3 standalone icon tile sets
   for (const item of ITEMS) {
     for (const [isDark, sub, suffix] of [[false, 'light-slides', 'light'], [true, 'dark-slides', 'dark']]) {
       const svgPath = path.join(ROOT, 'svg', sub, `imsel-${item.id}-${suffix}.svg`);
@@ -517,12 +534,11 @@ async function main() {
     const prPng = path.join(ROOT, 'png', 'print-outline', `imsel-${item.id}-print.png`);
     fs.writeFileSync(prSvg, printExpandedSvg(item, false));
     staticTasks.push(() => svgToPng(prSvg, prPng, 2480));
-    if (item.id === 'core') {
-      const pmSvg = path.join(ROOT, 'svg', 'print-outline', `imsel-core-print-mono.svg`);
-      const pmPng = path.join(ROOT, 'png', 'print-outline', `imsel-core-print-mono.png`);
-      fs.writeFileSync(pmSvg, printExpandedSvg(item, true));
-      staticTasks.push(() => svgToPng(pmSvg, pmPng, 2480));
-    }
+
+    const pmSvg = path.join(ROOT, 'svg', 'print-mono', `imsel-${item.id}-mono.svg`);
+    const pmPng = path.join(ROOT, 'png', 'print-mono', `imsel-${item.id}-mono.png`);
+    fs.writeFileSync(pmSvg, printExpandedSvg(item, true));
+    staticTasks.push(() => svgToPng(pmSvg, pmPng, 2480));
 
     const dkSvg = path.join(ROOT, 'svg', 'icons-dark-tile', `imsel-icon-${item.id}-dark.svg`);
     const dkPng = path.join(ROOT, 'png', 'icons-dark-tile', `imsel-icon-${item.id}-dark.png`);
@@ -533,6 +549,11 @@ async function main() {
     const clPng = path.join(ROOT, 'png', 'icons-color-tile', `imsel-icon-${item.id}-color.png`);
     fs.writeFileSync(clSvg, colorTileIconSvg(item));
     staticTasks.push(() => svgToPng(clSvg, clPng, 512));
+
+    const ptSvg = path.join(ROOT, 'svg', 'icons-print-tile', `imsel-icon-${item.id}-print.svg`);
+    const ptPng = path.join(ROOT, 'png', 'icons-print-tile', `imsel-icon-${item.id}-print.png`);
+    fs.writeFileSync(ptSvg, printTileIconSvg(item));
+    staticTasks.push(() => svgToPng(ptSvg, ptPng, 512));
   }
 
   console.log(`Rendering ${staticTasks.length} static PNGs...`);

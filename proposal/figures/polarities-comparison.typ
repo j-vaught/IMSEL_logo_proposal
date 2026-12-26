@@ -34,7 +34,7 @@
     align(center)[(c) Print Outline],
   ),
   stack(dir: ttb, spacing: 5pt,
-    framed("../../assets/svg/print-outline/imsel-core-print-mono.svg", bg: white),
+    framed("../../assets/svg/print-mono/imsel-core-mono.svg", bg: white),
     align(center)[(d) Monochrome Print],
   ),
 ))
