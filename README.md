@@ -14,10 +14,10 @@ The system centers on a chamfered **IMSEL Monolith** that stands cleanly on its 
 ### Dark Video System
 ![IMSEL Dark Overview Figure](proposal/figures/logo-system-dark.png)
 
-### Print-Friendly Outline Variants
-| Base (Accent) | Core (Accent) | Core (Monochrome) |
-| :---: | :---: | :---: |
-| ![Base Print](assets/png/print-outline/imsel-base-print.png) | ![Core Print](assets/png/print-outline/imsel-core-print.png) | ![Core Print Mono](assets/png/print-outline/imsel-core-print-mono.png) |
+### Print-Friendly Outline System
+![IMSEL Print-Friendly Overview Figure](proposal/figures/logo-system-print.png)
+
+*(Pure black-ink-only monochrome outline variants for Base and Core are also included in `assets/png/print-outline/` and `assets/svg/print-outline/`.)*
 
 ### Motion Concept
 ![IMSEL Expanding Motion Intro](assets/video/imsel-intro-dark.gif)
