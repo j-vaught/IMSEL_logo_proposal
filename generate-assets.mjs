@@ -208,82 +208,6 @@ function colorTileIconSvg(item) {
 </svg>`;
 }
 
-/* Shareable 1-Page Overview Sheet (for sending via email/Slack!) */
-function overviewSheetSvg(isDarkSlide) {
-  const pageBg = isDarkSlide ? '#0B1016' : '#FFFFFF';
-  const cardBg = isDarkSlide ? '#111822' : '#F8FAFC';
-  const border = isDarkSlide ? '#223042' : '#E2E8F0';
-  const titleCol = isDarkSlide ? '#F8FAFC' : '#0F172A';
-  const subCol = isDarkSlide ? '#94A3B8' : '#64748B';
-
-  const plateBg = isDarkSlide ? '#F8FAFC' : '#111315';
-  const plateFg = isDarkSlide ? '#0E1318' : '#FFFFFF';
-  const cobaltAcc = isDarkSlide ? COBALT.light : COBALT.dark;
-
-  // Layout: 1600 x 1060 high-res sheet
-  // Top hero row: Compact Base IMSEL (left) + Expanded Core IMSEL (right)
-  // Below: 2x4 grid of all 8 expanded variants (or Base + 7 tracks)
-  let cards = '';
-  const all9 = [
-    { id: 'base', name: 'BASE LAB (PURE WORDMARK)', note: 'Default · Cobalt', hex: cobaltAcc, isBase: true },
-    ...ITEMS.map(it => ({
-      id: it.id,
-      icon: it.icon,
-      name: it.name.toUpperCase(),
-      note: isDarkSlide ? it.light : it.dark,
-      hex: isDarkSlide ? it.light : it.dark,
-      item: it
-    }))
-  ];
-
-  // 3 columns x 3 rows = 9 clean cards!
-  const cols = 3, cw = 480, ch = 228, gapX = 28, gapY = 24, startX = 52, startY = 176;
-  all9.forEach((c, idx) => {
-    const col = idx % cols;
-    const row = Math.floor(idx / cols);
-    const x = startX + col * (cw + gapX);
-    const y = startY + row * (ch + gapY);
-
-    let logoMarkup = '';
-    if (c.isBase) {
-      // Base centered at scale 1.48 -> 184*1.48=272w, 56*1.48=83h
-      logoMarkup = `
-        <g transform="translate(${(x + (cw - 272)/2).toFixed(1)}, ${(y + 78).toFixed(1)}) scale(1.48)">
-          <polygon points="10,2 182,2 182,46 174,54 2,54 2,10" fill="${plateBg}"/>
-          <g transform="translate(31.2, 10.6) scale(1.09)">${wordmarkPaths(plateFg, cobaltAcc)}</g>
-        </g>
-      `;
-    } else {
-      const acc = isDarkSlide ? c.item.light : c.item.dark;
-      // Expanded centered at scale 1.48 -> 248*1.48=367w, 56*1.48=83h
-      logoMarkup = `
-        <g transform="translate(${(x + (cw - 367)/2).toFixed(1)}, ${(y + 78).toFixed(1)}) scale(1.48)">
-          <polygon points="10,2 246,2 246,46 238,54 2,54 2,10" fill="${plateBg}"/>
-          <g transform="translate(26.5, 10.6) scale(1.09)">${wordmarkPaths(plateFg, acc)}</g>
-          <rect x="179" y="12" width="2.4" height="32" fill="${acc}"/>
-          <g transform="translate(195, 9.2) scale(0.79)">${iconPaths(c.icon, plateFg, acc)}</g>
-        </g>
-      `;
-    }
-
-    cards += `
-      <rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="8" fill="${cardBg}" stroke="${border}" stroke-width="1.5"/>
-      <rect x="${x + 22}" y="${y + 22}" width="12" height="12" fill="${c.hex}"/>
-      <text x="${x + 42}" y="${y + 33}" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2" fill="${titleCol}">${c.name}</text>
-      <text x="${x + cw - 22}" y="${y + 33}" text-anchor="end" font-family="Menlo, Monaco, monospace" font-size="13" fill="${subCol}">${c.hex}</text>
-      ${logoMarkup}
-    `;
-  });
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" width="1600" height="960">
-  <rect width="1600" height="960" fill="${pageBg}"/>
-  <text x="52" y="76" font-family="Helvetica Neue, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="2" fill="${titleCol}">IMSEL — MODULAR LOGO SYSTEM (${isDarkSlide ? 'DARK' : 'LIGHT'} VARIANT)</text>
-  <text x="52" y="114" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="${subCol}">Integrated Multiphysics &amp; Systems Engineering Lab · Architectural Bar Monolith · 8-Hue Track-Coded Icons</text>
-  <line x1="52" y1="142" x2="1548" y2="142" stroke="${border}" stroke-width="1.5"/>
-  ${cards}
-</svg>`;
-}
-
 async function svgToPng(svgPath, pngPath, widthPx) {
   const args = ['-f', 'png', '-o', pngPath];
   if (widthPx) args.push('-w', String(widthPx));
@@ -609,14 +533,6 @@ async function main() {
     const clPng = path.join(ROOT, 'png', 'icons-color-tile', `imsel-icon-${item.id}-color.png`);
     fs.writeFileSync(clSvg, colorTileIconSvg(item));
     staticTasks.push(() => svgToPng(clSvg, clPng, 512));
-  }
-
-  // 3. Shareable 1-image Overview Sheets (light & dark)
-  for (const [isDark, name] of [[false, 'overview-sheet-light'], [true, 'overview-sheet-dark']]) {
-    const svgPath = path.join(ROOT, `${name}.svg`);
-    const pngPath = path.join(ROOT, `${name}.png`);
-    fs.writeFileSync(svgPath, overviewSheetSvg(isDark));
-    staticTasks.push(() => svgToPng(svgPath, pngPath, 1600));
   }
 
   console.log(`Rendering ${staticTasks.length} static PNGs...`);

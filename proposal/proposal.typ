@@ -105,45 +105,7 @@ A central design question concerned how a single general-purpose laboratory mark
 In numerical multiphysics, complex coupled problems are solved through domain decomposition, where distinct physical subdomains exchange boundary fluxes across a shared computational grid. Each square in the Core Lattice is constructed to occupy an identical 16-by-16 outer bounding box after accounting for half-stroke insets on the three outlined cells, preventing the solid cell from appearing undersized. Ergo, the four-square lattice serves simultaneously as a direct visual analogy for coupled domain decomposition and as a structural blueprint for our modular sub-group system.
 
 #figure(
-  box(
-    width: 100%,
-    stroke: 0.55pt + black,
-    radius: 0pt,
-    inset: 10pt,
-    grid(
-      columns: (1fr, 1fr),
-      rows: (auto, auto),
-      gutter: 10pt,
-      align(center)[
-        #box(fill: white, stroke: 0.35pt + luma(200), inset: 9pt, width: 100%)[
-          #image("../assets/svg/light-slides/imsel-core-light.svg", width: 90%)
-        ]
-        #v(3pt)
-        #text(size: 8.5pt)[Light-Slide Variant (Obsidian Plate, Cobalt `#3B82F6`)]
-      ],
-      align(center)[
-        #box(fill: rgb("#0E1318"), stroke: 0.35pt + rgb("#0E1318"), inset: 9pt, width: 100%)[
-          #image("../assets/svg/dark-slides/imsel-core-dark.svg", width: 90%)
-        ]
-        #v(3pt)
-        #text(size: 8.5pt)[Dark-Video Variant (White Plate, Cobalt `#2563EB`)]
-      ],
-      align(center)[
-        #box(fill: white, stroke: 0.35pt + luma(200), inset: 9pt, width: 100%)[
-          #image("../assets/svg/print-outline/imsel-core-print.svg", width: 90%)
-        ]
-        #v(3pt)
-        #text(size: 8.5pt)[Print-Friendly Outline (White Plate, Cobalt `#2563EB`)]
-      ],
-      align(center)[
-        #box(fill: white, stroke: 0.35pt + luma(200), inset: 9pt, width: 100%)[
-          #image("../assets/svg/print-outline/imsel-core-print-mono.svg", width: 90%)
-        ]
-        #v(3pt)
-        #text(size: 8.5pt)[Print-Friendly Monochrome (White Plate, Black Ink Only)]
-      ],
-    )
-  ),
+  image("figures/polarities-comparison.pdf", width: 100%),
   caption: [Expanded IMSEL Core Lattice lockup across all four operational polarities, i.e., light slides, dark video frames, color-accented print outline, and pure monochrome print outline. Retaining the 45-degree chamfered perimeter as a crisp black outline eliminates heavy solid toner coverage on printed documents while preserving the exact silhouette.]
 )
 
@@ -154,13 +116,7 @@ Because IMSEL encompasses distinct active research teams, we designed the right 
 To make sub-teams immediately distinguishable across lecture halls and washed-out conference projectors, we rejected our initial palette, where five sub-groups clustered within the blue-to-teal spectrum. Instead, we applied chromatic orthogonality across the perceptual color wheel while deliberately excluding university garnet. Core Lab retains cobalt as the institutional anchor. Maritime takes electric cyan with a sleek raked-bow cutter profile. Robotics shifts to industrial copper with a chunky mechanical arm and symmetric two-finger gripper. Vision adopts spectral magenta with a minimal camera body and single circular lens. Radar takes phosphor green with a rotating sweep beam and three fading angular trail lines. CFD uses wind-tunnel slate with three mathematically exact sine waves progressing from high amplitude at the top to minimal amplitude at the bottom, reflecting boundary-layer shear growth away from a wall. Neural Networks uses electric violet with thickened curved edges and bold nodes, while Aerial UAV takes aviation gold with wide-spaced rotor rings. Figure 3 displays the complete nine-variant system on a single reference sheet, and Table 1 summarizes the chromatic specification.
 
 #figure(
-  box(
-    width: 100%,
-    stroke: 0.55pt + black,
-    radius: 0pt,
-    inset: 4pt,
-    image("../assets/overview-sheet-light.png", width: 100%)
-  ),
+  image("figures/logo-system-overview.pdf", width: 100%),
   caption: [Complete IMSEL modular logo family for light presentation slides, spanning the unexpanded base wordmark, the unified Core Lab lattice, and all seven track-coded research group variants.]
 )
 
