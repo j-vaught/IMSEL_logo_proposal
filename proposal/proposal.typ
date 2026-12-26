@@ -58,17 +58,19 @@ First, the fine interior joints of the robot arm, the narrow fins of the rocket,
     gutter: 12pt,
     box(
       width: 100%,
-      height: 86pt,
+      height: 94pt,
+      fill: black,
       stroke: 0.55pt + black,
       radius: 0pt,
-      inset: 10pt,
+      inset: 6pt,
       align(center + horizon)[
-        #image("legacy-imsel-mono.png", width: 82%)
+        #image("legacy-imsel-black.png", height: 78pt)
       ]
     ),
     box(
       width: 100%,
-      height: 86pt,
+      height: 94pt,
+      fill: white,
       stroke: 0.55pt + black,
       radius: 0pt,
       inset: 10pt,
@@ -77,7 +79,7 @@ First, the fine interior joints of the robot arm, the narrow fins of the rocket,
       ]
     ),
   ),
-  caption: [Comparison between the legacy IMSEL logo (left) and the proposed base IMSEL monolith (right) rendered at comparable horizontal span. The proposed mark removes fine literal vignettes and establishes a high-contrast geometric enclosure that remains legible across small slide corners and hardware markings.]
+  caption: [Comparison between the legacy IMSEL logo on its native black background (left) and the proposed base IMSEL monolith (right) rendered at comparable visual scale. The proposed mark removes fine literal vignettes and establishes a high-contrast geometric enclosure that remains legible across small slide corners and hardware markings.]
 )
 
 = Design Methodology and Theoretical Foundations
@@ -110,24 +112,39 @@ In numerical multiphysics, complex coupled problems are solved through domain de
     inset: 10pt,
     grid(
       columns: (1fr, 1fr),
-      gutter: 12pt,
+      rows: (auto, auto),
+      gutter: 10pt,
       align(center)[
-        #box(fill: white, stroke: 0.35pt + luma(200), inset: 10pt, width: 100%)[
-          #image("../assets/svg/light-slides/imsel-core-light.svg", width: 92%)
+        #box(fill: white, stroke: 0.35pt + luma(200), inset: 9pt, width: 100%)[
+          #image("../assets/svg/light-slides/imsel-core-light.svg", width: 90%)
         ]
-        #v(4pt)
+        #v(3pt)
         #text(size: 8.5pt)[Light-Slide Variant (Obsidian Plate, Cobalt `#3B82F6`)]
       ],
       align(center)[
-        #box(fill: rgb("#0E1318"), stroke: 0.35pt + rgb("#0E1318"), inset: 10pt, width: 100%)[
-          #image("../assets/svg/dark-slides/imsel-core-dark.svg", width: 92%)
+        #box(fill: rgb("#0E1318"), stroke: 0.35pt + rgb("#0E1318"), inset: 9pt, width: 100%)[
+          #image("../assets/svg/dark-slides/imsel-core-dark.svg", width: 90%)
         ]
-        #v(4pt)
+        #v(3pt)
         #text(size: 8.5pt)[Dark-Video Variant (White Plate, Cobalt `#2563EB`)]
+      ],
+      align(center)[
+        #box(fill: white, stroke: 0.35pt + luma(200), inset: 9pt, width: 100%)[
+          #image("../assets/svg/print-outline/imsel-core-print.svg", width: 90%)
+        ]
+        #v(3pt)
+        #text(size: 8.5pt)[Print-Friendly Outline (White Plate, Cobalt `#2563EB`)]
+      ],
+      align(center)[
+        #box(fill: white, stroke: 0.35pt + luma(200), inset: 9pt, width: 100%)[
+          #image("../assets/svg/print-outline/imsel-core-print-mono.svg", width: 90%)
+        ]
+        #v(3pt)
+        #text(size: 8.5pt)[Print-Friendly Monochrome (White Plate, Black Ink Only)]
       ],
     )
   ),
-  caption: [Expanded IMSEL Core Lattice lockup shown in both light-slide and dark-video polarities. Expanding the right boundary of the monolith preserves the exact left-hand position of the IMSEL wordmark while introducing a vertical divider and a 48-by-48 modular icon bay.]
+  caption: [Expanded IMSEL Core Lattice lockup across all four operational polarities, i.e., light slides, dark video frames, color-accented print outline, and pure monochrome print outline. Retaining the 45-degree chamfered perimeter as a crisp black outline eliminates heavy solid toner coverage on printed documents while preserving the exact silhouette.]
 )
 
 = Modular Track-Coded Architecture
@@ -171,7 +188,7 @@ To make sub-teams immediately distinguishable across lecture halls and washed-ou
 
 = Applications and Motion Kinematics
 
-We designed the asset package to support four primary operational environments without manual recoloring or distortion. On light PowerPoint slides and printed documents, the obsidian monolith sits cleanly beside University of South Carolina garnet headers without competing in hue. On dark video frames and sensor-fusion demonstrations, the polarity inverts to a crisp white monolith with dark ink and saturated accents, maintaining identical visual mass. For physical laboratory equipment such as autonomous surface vessels, Pelican cases, and sensor rigs, the chamfered perimeter and uniform stroke widths translate cleanly to vinyl decals and laser-etched plates. For browser favicons, GitHub organizations, and software badges, each icon is exported as a standalone 512-by-512 chamfered square tile in both dark-tile and solid-color variants.
+We designed the asset package to support five primary operational environments without manual recoloring or distortion. On light PowerPoint slides, the obsidian monolith sits cleanly beside University of South Carolina garnet headers without competing in hue. On dark video frames and sensor-fusion demonstrations, the polarity inverts to a crisp white monolith with dark ink and saturated accents, maintaining identical visual mass. For printed papers, letterheads, and matte hardcopy handouts where large solid fills consume excess toner, we provide a print-friendly outline variant consisting of a white chamfered plate bounded by a crisp black perimeter in both track-accented and pure monochrome forms. For physical laboratory equipment such as autonomous surface vessels, Pelican cases, and sensor rigs, the chamfered perimeter and uniform stroke widths translate cleanly to vinyl decals and laser-etched plates. For browser favicons, GitHub organizations, and software badges, each icon is exported as a standalone 512-by-512 chamfered square tile in both dark-tile and solid-color variants.
 
 Finally, because the left edge and internal coordinates of the IMSEL wordmark remain stationary as the monolith expands, the architecture supports a natural kinematic intro sequence for laboratory videos and website headers. The accompanying animation begins on the unexpanded base monolith, expands smoothly rightward to introduce Maritime, and cycles through all seven research groups along a geometric acceleration curve. The seven high-contrast colored icon blocks then burst outward into a live elliptical orbit surrounding the centered IMSEL wordmark before spiraling inward over the top of the expanding plate, where they square off and converge directly into the four quadrants of the Core Lattice. Thus, the motion sequence visually summarizes the laboratory's mission, showing how disparate sensing, computational, and mechanical disciplines integrate into a single unified engineering system.
 

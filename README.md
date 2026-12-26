@@ -14,6 +14,11 @@ The system centers on a chamfered **IMSEL Monolith** that stands cleanly on its 
 ### Dark Video System
 ![IMSEL Dark Overview Sheet](assets/overview-sheet-dark.png)
 
+### Print-Friendly Outline Variants
+| Base (Accent) | Core (Accent) | Core (Monochrome) |
+| :---: | :---: | :---: |
+| ![Base Print](assets/png/print-outline/imsel-base-print.png) | ![Core Print](assets/png/print-outline/imsel-core-print.png) | ![Core Print Mono](assets/png/print-outline/imsel-core-print-mono.png) |
+
 ### Motion Concept
 ![IMSEL Expanding Motion Intro](assets/video/imsel-intro-dark.gif)
 
@@ -23,6 +28,8 @@ The system centers on a chamfered **IMSEL Monolith** that stands cleanly on its 
 
 - `IMSEL_Logo_Redesign_Proposal.pdf` — Design rationale, geometric specification, and color reference (compiled from `proposal/proposal.typ`).
 - `assets/png/light-slides/` & `assets/png/dark-slides/` — High-resolution transparent PNG lockups for light and dark backgrounds.
+- `assets/png/print-outline/` — Print-friendly white-with-black-outline PNGs (all tracks + pure monochrome base/core).
 - `assets/png/icons-dark-tile/` & `assets/png/icons-color-tile/` — Standalone `512×512` chamfered square icons for avatars, favicons, and stickers.
 - `assets/svg/` — Matching editable vector SVGs for every lockup and standalone icon.
 - `assets/video/` — Compact `.gif` and `.mp4` renders of the expanding motion intro.
+- `generate-assets.mjs` — Script to regenerate all SVGs, PNGs, overview sheets, MP4s, and GIFs (`node generate-assets.mjs`; requires `rsvg-convert` and `ffmpeg`).
