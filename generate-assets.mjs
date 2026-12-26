@@ -265,16 +265,10 @@ function orbitEmblemSvg(isDarkSlide) {
 </svg>`;
 }
 
-/* Circle-Safe 1024x1024 Social Avatars (YouTube, LinkedIn, GitHub) */
+/* Circle-Safe 1024x1024 Web, GitHub, LinkedIn & YouTube Avatars (Wordmark & Padded Core Icon) */
 function socialAvatarSvg(kind) {
   let inner = '';
-  if (kind === 'stacked') {
-    inner = `
-      <rect width="100" height="100" fill="#111315"/>
-      <g transform="translate(31, 16) scale(0.79)">${iconPaths('lattice', '#FFFFFF', '#3B82F6')}</g>
-      <g transform="translate(21.2, 61.5) scale(0.515)">${wordmarkPaths('#FFFFFF', '#3B82F6')}</g>
-    `;
-  } else if (kind === 'wordmark') {
+  if (kind === 'wordmark') {
     inner = `
       <rect width="100" height="100" fill="#111315"/>
       <g transform="translate(15, 40) scale(0.625)">${wordmarkPaths('#FFFFFF', '#3B82F6')}</g>
@@ -633,8 +627,8 @@ async function main() {
     staticTasks.push(() => svgToPng(svgPath, pngPath, 2400));
   }
 
-  // 4. Social Avatars (1024x1024 circle-safe for YouTube, LinkedIn, GitHub)
-  for (const kind of ['stacked', 'wordmark', 'icon']) {
+  // 4. Web & Social Avatars (1024x1024 circle-safe: wordmark & padded Core Lattice icon)
+  for (const kind of ['wordmark', 'icon']) {
     const svgPath = path.join(ROOT, 'svg', 'social', `imsel-avatar-${kind}.svg`);
     const pngPath = path.join(ROOT, 'png', 'social', `imsel-avatar-${kind}.png`);
     fs.writeFileSync(svgPath, socialAvatarSvg(kind));

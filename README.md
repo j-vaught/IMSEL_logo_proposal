@@ -23,8 +23,8 @@ The system centers on a chamfered **IMSEL Monolith** that stands cleanly on its 
 ### Standalone Square Icon Tiles
 ![IMSEL Standalone Icon Tiles](proposal/figures/icon-tiles-comparison.png)
 
-### Title-Slide Orbital Lockup
-![IMSEL Orbital Lockup](assets/png/orbit/imsel-orbit-light.png)
+### Web, GitHub & Social Avatars + Title-Slide Orbital Lockup
+![IMSEL Social Avatars and Orbital Lockup](proposal/figures/social-and-orbit.png)
 
 ### Motion Concept
 ![IMSEL Expanding Motion Intro](assets/video/imsel-intro-dark.gif)
@@ -39,7 +39,7 @@ The system centers on a chamfered **IMSEL Monolith** that stands cleanly on its 
 - `assets/png/print-outline/` & `assets/png/print-mono/` — Print-friendly white-with-black-outline PNGs (track-accented and pure monochrome for all 9 variants).
 - `assets/png/icons-dark-tile/`, `assets/png/icons-color-tile/`, & `assets/png/icons-print-tile/` — Standalone `512×512` chamfered square icons across all three styles.
 - `assets/png/orbit/` — Wide transparent orbital hero lockups (base `IMSEL` surrounded by all 7 track icons) for title slides and website headers.
-- `assets/png/social/` — Circle-safe `1024×1024` profile avatars (`stacked`, `wordmark`, and `icon`) for YouTube, LinkedIn, and GitHub.
+- `assets/png/social/` — Circle-safe `1024×1024` profile avatars (`wordmark` for GitHub/LinkedIn/YouTube profiles and padded `icon` for favicons and compact badges).
 - `assets/svg/` — Matching editable vector SVGs for every lockup and standalone icon.
 - `assets/video/` — Compact `.gif` and `.mp4` renders of the expanding motion intro.
 - `generate-assets.mjs` — Script to regenerate all SVGs, PNGs, MP4s, and GIFs (`node generate-assets.mjs`; requires `rsvg-convert` and `ffmpeg`).

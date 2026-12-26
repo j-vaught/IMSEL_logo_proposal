@@ -167,3 +167,10 @@ Finally, because the left edge and internal coordinates of the IMSEL wordmark re
   image("figures/icon-tiles-comparison.pdf", width: 100%),
   caption: [Complete set of standalone 512-by-512 chamfered square icon tiles across all three exported styles, i.e., dark-tile two-tone for dark UI and stickers, solid-color high-contrast for avatars and orbital motion graphics, and print-outline for matte paper documents.]
 )
+
+For public-facing digital accounts such as GitHub organizations, LinkedIn pages, YouTube channels, and laboratory websites, platform cropping masks introduce an additional geometric constraint. Uploading chamfered tiles directly causes circular masks on YouTube to clip the outer bevels and crowd the interior artwork. Here, we export two dedicated 1024-by-1024 square avatars built on a full-bleed obsidian canvas with approximately 18 to 21 percent outer safe-zone padding, as shown in Figure 8(a) and Figure 8(b). The pure IMSEL wordmark avatar prioritizes immediate name recognition on GitHub, LinkedIn, and YouTube profile headers, while the padded Core Lattice icon avatar preserves sharp legibility for browser favicons, compact repository badges, and small feed thumbnails where the laboratory name already appears adjacent to the mark. Finally, for wide presentation title slides and website hero sections with generous whitespace, Figure 8(c) provides a bilaterally symmetric static orbital lockup that surrounds the base IMSEL monolith with all seven high-contrast track tiles.
+
+#figure(
+  image("figures/social-and-orbit.pdf", width: 100%),
+  caption: [Dedicated digital profile avatars and title-slide lockup. Both 1024-by-1024 avatars in (a) and (b) include circular safe-zone padding for YouTube, GitHub, LinkedIn, and browser favicons, while (c) pairs the base IMSEL monolith with all seven track tiles on a transparent widescreen canvas.]
+)
