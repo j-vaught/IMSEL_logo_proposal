@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="512" height="512">
+  <polygon points="6,0 48,0 48,42 42,48 0,48 0,6" fill="#111315"/>
+  <g transform="translate(5.5, 5.5) scale(0.77)">
+        <line x1="12" y1="12" x2="36" y2="36" stroke="#FFFFFF" stroke-width="3.4"/>
+        <line x1="36" y1="12" x2="12" y2="36" stroke="#FFFFFF" stroke-width="3.4"/>
+        <circle cx="10.8" cy="10.8" r="7.2" fill="none" stroke="#FACC15" stroke-width="3.0" stroke-dasharray="33 12"/>
+        <circle cx="37.2" cy="10.8" r="7.2" fill="none" stroke="#FACC15" stroke-width="3.0" stroke-dasharray="33 12"/>
+        <circle cx="10.8" cy="37.2" r="7.2" fill="none" stroke="#FFFFFF" stroke-width="3.0" stroke-dasharray="33 12"/>
+        <circle cx="37.2" cy="37.2" r="7.2" fill="none" stroke="#FFFFFF" stroke-width="3.0" stroke-dasharray="33 12"/>
+        <circle cx="10.8" cy="10.8" r="2.6" fill="#FACC15"/>
+        <circle cx="37.2" cy="10.8" r="2.6" fill="#FACC15"/>
+        <circle cx="10.8" cy="37.2" r="2.6" fill="#FFFFFF"/>
+        <circle cx="37.2" cy="37.2" r="2.6" fill="#FFFFFF"/>
+        <polygon points="24,14.5 29.8,23.5 28,32.5 20,32.5 18.2,23.5" fill="#FFFFFF"/>
+      </g>
+</svg>
